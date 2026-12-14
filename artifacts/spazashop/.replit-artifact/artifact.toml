@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "SpazaShop"
+description = "A mobile-first stock and sales manager for South African spaza shops, focused on applying deliveries and dispatches as validated bulk updates with a reliable movement history."
+version = "1.0.0"
+id = "artifacts/spazashop"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23283
+
+[services.development]
+run = "pnpm --filter @workspace/spazashop run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/spazashop", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/spazashop/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23283"
+BASE_PATH = "/"
